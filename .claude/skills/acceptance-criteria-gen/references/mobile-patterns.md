@@ -139,7 +139,39 @@ Scenario: Load list with many items
 
 ---
 
+## Parameterized scenarios (Scenario Outline)
+
+Use `Scenario Outline` for mobile scenarios that vary by device, OS version, or network condition:
+
+```gherkin
+Scenario Outline: Form validation across input types
+  Given the user has the [context] form open on a mobile device
+  When they enter "<value>" in the "<field>" field and tap Submit
+  Then the inline error "<error_message>" is displayed
+  And the keyboard remains open on the field with the error
+
+  Examples:
+    | field  | value      | error_message                  |
+    | phone  | 123        | Phone number must be 10 digits |
+    | phone  | abc        | Phone must contain only digits |
+    | zip    | 1234       | ZIP must be 5 digits           |
+
+Scenario Outline: Handle different network degradation levels
+  Given the device is on a "<network_condition>" connection
+  When the user submits a form with a file attachment
+  Then "<expected_behavior>"
+
+  Examples:
+    | network_condition | expected_behavior                                    |
+    | offline           | Offline error is shown and form data is preserved    |
+    | 2G (high latency) | Progress indicator shown; form remains responsive    |
+    | WiFi              | Upload completes normally with success confirmation  |
+```
+
+---
+
 ## Notes
 - Prefer observable assertions in `Then` steps (UI messages, persisted state, HTTP codes where applicable).
 - Include test harnesses or device lab requirements for reproducible QA (network throttling, backgrounding, low-storage emulation).
 - When applicable, reference platform specifics (iOS background fetch behavior, Android Doze modes) in the story context.
+- Use `Scenario Outline` when ≥3 scenarios share the same structure with only data changing.

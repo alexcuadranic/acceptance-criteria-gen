@@ -114,9 +114,41 @@ Scenario: Inputs protected against XSS
   Then the content is rendered as plain text and not executed
 ```
 
+### Parameterized scenarios (Scenario Outline)
+
+Use `Scenario Outline` when the same flow repeats with different data values — typically for multi-format validation, boundary checks, or role-based behavior:
+
+```gherkin
+Scenario Outline: Reject invalid input formats in "<field>" field
+  Given the user has the [context] form open
+  When they enter "<value>" in the "<field>" field and attempt to submit
+  Then the validation error "<error_message>" is displayed
+  And the form is not submitted
+
+  Examples:
+    | field   | value              | error_message                     |
+    | email   | notanemail         | Must be a valid email address     |
+    | email   | missing@           | Must be a valid email address     |
+    | phone   | 12345              | Phone must be 10 digits           |
+    | phone   | not-a-number       | Phone must contain only digits    |
+
+Scenario Outline: Field length boundary validation
+  Given the "<field>" field has a maximum of <max_chars> characters
+  When the user enters a value of exactly <input_length> characters
+  Then the form <outcome>
+
+  Examples:
+    | field       | max_chars | input_length | outcome               |
+    | username    | 20        | 20           | is submitted normally |
+    | username    | 20        | 21           | shows a length error  |
+    | description | 500       | 500          | is submitted normally |
+    | description | 500       | 501          | shows a length error  |
+```
+
 ---
 
 ## Notes
 - Favor observable assertions in `Then` steps (UI messages, DOM state, persisted data).
 - Include accessibility checks (keyboard navigation, ARIA attributes, screen reader announcements) in acceptance criteria.
 - Specify maximum acceptable times for loading states and animations where performance is critical.
+- Use `Scenario Outline` when ≥3 scenarios share the same structure with only data changing.

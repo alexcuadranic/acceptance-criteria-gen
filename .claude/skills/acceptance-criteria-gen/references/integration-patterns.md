@@ -139,7 +139,44 @@ Scenario: Duplicate data from replayed event
 
 ---
 
+## Parameterized scenarios (Scenario Outline)
+
+Use `Scenario Outline` when the same integration behavior must be verified across multiple external services or HTTP error codes:
+
+```gherkin
+Scenario Outline: Handle different external service error responses
+  Given the external service returns HTTP "<status_code>"
+  When the system processes the response
+  Then "<system_behavior>"
+  And the error is recorded in system logs
+
+  Examples:
+    | status_code | system_behavior                                          |
+    | 400         | The error is logged and the user sees a validation error |
+    | 401         | The system attempts to refresh credentials automatically |
+    | 429         | Retry logic with exponential backoff is applied          |
+    | 500         | Retry logic is applied; fallback flow triggers on failure|
+    | 503         | Circuit breaker increments the failure counter           |
+
+Scenario Outline: Validate webhook signature for different event types
+  Given a webhook is received for event type "<event_type>"
+  And the payload has a "<signature_state>" HMAC signature
+  When the system validates the signature
+  Then the response to the sender is HTTP "<response_code>"
+  And the event is "<processing_outcome>"
+
+  Examples:
+    | event_type     | signature_state | response_code | processing_outcome     |
+    | user.created   | valid           | 200           | processed successfully |
+    | order.updated  | valid           | 200           | processed successfully |
+    | payment.failed | invalid         | 401           | rejected and logged    |
+    | user.deleted   | missing         | 401           | rejected and logged    |
+```
+
+---
+
 ## Notes
 - Prefer explicit, observable assertions in `Then` steps (HTTP codes, messages, persisted state).
 - Include monitoring and alerts for production-facing failures and retries.
 - Document required mocks and test harnesses for QA to simulate outages, corrupted responses, and retries.
+- Use `Scenario Outline` when ≥3 scenarios share the same structure with only data changing.

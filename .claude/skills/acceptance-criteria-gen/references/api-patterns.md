@@ -119,6 +119,40 @@ Scenario: Timeout on long-running operation
   And the resource state remains consistent (no partial changes)
 ```
 
+## Parameterized scenarios (Scenario Outline)
+
+Use `Scenario Outline` for data-driven API tests — HTTP status codes, field validation, multiple roles:
+
+```gherkin
+Scenario Outline: Reject requests with missing required fields
+  Given the user has permission to create the resource
+  When POST /api/[resource] is called without the "<missing_field>" field
+  Then the response returns HTTP <status_code>
+  And the response body identifies "<missing_field>" as the missing field
+
+  Examples:
+    | missing_field | status_code |
+    | name          | 422         |
+    | email         | 422         |
+    | role          | 422         |
+
+Scenario Outline: Enforce role-based access control on the endpoint
+  Given a request authenticated with role "<role>"
+  When <method> /api/[resource] is called
+  Then the response returns HTTP <expected_status>
+
+  Examples:
+    | role    | method | expected_status |
+    | admin   | GET    | 200             |
+    | editor  | GET    | 200             |
+    | viewer  | GET    | 200             |
+    | viewer  | DELETE | 403             |
+    | editor  | DELETE | 403             |
+    | guest   | GET    | 401             |
+```
+
+---
+
 ## Idempotency and concurrency
 
 ```gherkin
