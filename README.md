@@ -4,11 +4,11 @@ This skill generates acceptance criteria from user stories in four output format
 
 ## Files in this skill
 
-- `SKILL.md` — skill definition and usage guidance.
-- `references/web-patterns.md` — common web frontend scenario templates.
-- `references/api-patterns.md` — common API/backend scenario templates.
-- `references/mobile-patterns.md` — common mobile scenario templates.
-- `references/integration-patterns.md` — common external integration scenario templates.
+- [SKILL.md](.claude/skills/acceptance-criteria-gen/SKILL.md) — skill definition and usage guidance.
+- [references/web-patterns.md](.claude/skills/acceptance-criteria-gen/references/web-patterns.md) — common web frontend scenario templates.
+- [references/api-patterns.md](.claude/skills/acceptance-criteria-gen/references/api-patterns.md) — common API/backend scenario templates.
+- [references/mobile-patterns.md](.claude/skills/acceptance-criteria-gen/references/mobile-patterns.md) — common mobile scenario templates.
+- [references/integration-patterns.md](.claude/skills/acceptance-criteria-gen/references/integration-patterns.md) — common external integration scenario templates.
 
 ## How to use
 

@@ -25,7 +25,7 @@ Scenario: Exceed maximum allowed length
   Given the "[field name]" field has a limit of [N] characters
   When the user attempts to enter more than [N] characters
   Then input is restricted to the maximum allowed length
-  Or a remaining-characters counter is displayed
+  And a remaining-characters counter is displayed
 ```
 
 ### Navigation and UI state
